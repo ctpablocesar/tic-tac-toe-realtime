@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.08 0.02 270);
+  --foreground: oklch(0.95 0.02 270);
+  --light-blue: oklab(67.557% -0.03238 -0.13539);
+  --card: oklch(0.12 0.03 270);
+  --card-foreground: oklch(0.95 0.02 270);
+  --popover: oklch(0.12 0.03 270);
+  --popover-foreground: oklch(0.95 0.02 270);
+  --primary: oklch(0.65 0.28 25);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.55 0.25 260);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.2 0.03 270);
+  --muted-foreground: oklch(0.65 0.02 270);
+  --accent: oklch(0.55 0.25 260);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.28 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.05 270);
+  --input: oklch(0.2 0.04 270);
+  --ring: oklch(0.55 0.25 260);
+  --chart-1: oklch(0.65 0.28 25);
+  --chart-2: oklch(0.55 0.25 260);
+  --chart-3: oklch(0.7 0.2 300);
+  --chart-4: oklch(0.6 0.22 180);
+  --chart-5: oklch(0.75 0.18 60);
+  --radius: 0.75rem;
+  
+  /* Neon colors */
+  --neon-red: oklch(0.65 0.28 25);
+  --neon-blue: oklch(0.55 0.25 260);
+  --neon-red-glow: oklch(0.65 0.28 25 / 0.6);
+  --neon-blue-glow: oklch(0.55 0.25 260 / 0.6);
+}
+
+.dark {
+  --background: oklch(0.08 0.02 270);
+  --foreground: oklch(0.95 0.02 270);
+  --light-blue: oklab(67.557% -0.03238 -0.13539);
+  --card: oklch(0.12 0.03 270);
+  --card-foreground: oklch(0.95 0.02 270);
+  --popover: oklch(0.12 0.03 270);
+  --popover-foreground: oklch(0.95 0.02 270);
+  --primary: oklch(0.65 0.28 25);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.55 0.25 260);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.2 0.03 270);
+  --muted-foreground: oklch(0.65 0.02 270);
+  --accent: oklch(0.55 0.25 260);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.28 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.05 270);
+  --input: oklch(0.2 0.04 270);
+  --ring: oklch(0.55 0.25 260);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Mono', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-light-blue: var(--light-blue);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-neon-red: var(--neon-red);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-red-glow: var(--neon-red-glow);
+  --color-neon-blue-glow: var(--neon-blue-glow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Neon glow effects */
+.neon-text-red {
+  color: #ff3b5c;
+  text-shadow: 
+    0 0 5px #ff3b5c,
+    0 0 10px #ff3b5c,
+    0 0 20px #ff3b5c,
+    0 0 40px #ff3b5c;
+}
+
+.neon-text-blue {
+  color:  oklab(67.557% -0.03238 -0.13539);
+  text-shadow: 
+    0 0 5px  oklab(67.557% -0.03238 -0.13539),
+    0 0 10px  oklab(67.557% -0.03238 -0.13539),
+    0 0 20px  oklab(67.557% -0.03238 -0.13539),
+    0 0 40px  oklab(67.557% -0.03238 -0.13539);
+}
+
+.neon-border-red {
+  border-color: #ff3b5c;
+  box-shadow: 
+    0 0 5px #ff3b5c,
+    0 0 10px #ff3b5c,
+    inset 0 0 5px rgba(255, 59, 92, 0.3);
+}
+
+.neon-border-blue {
+  border-color:  oklab(67.557% -0.03238 -0.13539);
+  box-shadow: 
+    0 0 5px  oklab(67.557% -0.03238 -0.13539),
+    0 0 10px  oklab(67.557% -0.03238 -0.13539),
+    inset 0 0 5px rgba(0, 212, 255, 0.3);
+}
+
+.neon-box-red {
+  box-shadow: 
+    0 0 5px #ff3b5c,
+    0 0 15px #ff3b5c,
+    0 0 30px rgba(255, 59, 92, 0.5);
+}
+
+.neon-box-blue {
+  box-shadow: 
+    0 0 5px  oklab(67.557% -0.03238 -0.13539),
+    0 0 15px  oklab(67.557% -0.03238 -0.13539),
+    0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes pulse-neon-red {
+  0%, 100% {
+    box-shadow: 0 0 5px #ff3b5c, 0 0 10px #ff3b5c, 0 0 20px #ff3b5c;
+  }
+  50% {
+    box-shadow: 0 0 10px #ff3b5c, 0 0 20px #ff3b5c, 0 0 40px #ff3b5c;
+  }
+}
+
+@keyframes pulse-neon-blue {
+  0%, 100% {
+    box-shadow: 0 0 5px  oklab(67.557% -0.03238 -0.13539), 0 0 10px  oklab(67.557% -0.03238 -0.13539), 0 0 20px  oklab(67.557% -0.03238 -0.13539);
+  }
+  50% {
+    box-shadow: 0 0 10px  oklab(67.557% -0.03238 -0.13539), 0 0 20px  oklab(67.557% -0.03238 -0.13539), 0 0 40px  oklab(67.557% -0.03238 -0.13539);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-neon-red 2s ease-in-out infinite;
+}
+
+.animate-pulse-blue {
+  animation: pulse-neon-blue 2s ease-in-out infinite;
+}
